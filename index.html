@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>九大句型手帳風互動簡報｜授課總選單與教學大廳</title>
+  <link rel="stylesheet" href="assets/css/deck.css" />
+  <style>
+    .overview-split {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .overview-split { grid-template-columns: 1fr; }
+    }
+    .overview-table-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .overview-mini-row {
+      background: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 2.5px 2.5px 0 var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink-dark);
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .overview-mini-row:hover { transform: translate(-2px, -2px); background: var(--yellow-bg); }
+    .overview-mini-title { font-weight: 900; font-size: var(--fs-body); display: flex; align-items: center; gap: 6px; }
+    .overview-mini-rhyme { margin: 0; font-size: var(--fs-small); font-weight: 700; color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#heroTitle">跳到主要選單內容</a>
+
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-brand-group">
+        <span class="nav-brand">📚 九大句型手帳風互動簡報｜授課總選單</span>
+      </div>
+      <div class="top-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn-pill" id="btnBigScreen" aria-pressed="false">📺 大屏放大</button>
+        <a class="btn-pill" style="background:#ffd9e4" href="quiz_v1.html">🎮 複句大挑戰測驗</a>
+        <a class="btn-pill" style="background:#cdeeff" href="https://padlet.com/nehsptsp/padlet-7hngv2031n29jwgj" target="_blank" rel="noopener noreferrer">📌 同步 Padlet 看板 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <section class="scrap-card scrap-card--dark hero-card">
+      <div class="washi-tape washi-tape--blue" aria-hidden="true"></div>
+      <div class="hero-badge">國語文複句教學 × 49 組核心關聯詞 × 積木視覺圖解 × 雙聲台灣國語朗讀 × 課堂畫筆雷射工具</div>
+      <h1 class="sticker-title" id="heroTitle" tabindex="-1">
+        <span class="sticker-word" style="background:#fff2b2">九大句型</span>
+        <span class="sticker-word" style="background:#cdeeff">手帳風格</span>
+        <span class="sticker-word" style="background:#ffd9e4">互動簡報</span>
+        <span class="sticker-word" style="background:#ccf7e2">授課大廳</span>
+      </h1>
+      <p class="hero-sub">
+        完整收錄並列、遞進、條件、承接、因果、選擇、轉折、目的、假設九大複句！每單元皆內建「李衿綺老師積木圖解燈箱、49 組漫畫情境海報拆解、雙聲台灣國語示範朗讀、句型魔法升級階梯、課堂畫筆雷射筆與即時造句挑戰艙」。
+      </p>
+      <div class="quick-pills" id="quickPills"></div>
+    </section>
+
+    <section class="scrap-card theme-yellow" id="overview-section">
+      <div class="washi-tape washi-tape--green" aria-hidden="true"></div>
+      <header class="station-header">
+        <div class="station-title-wrap">
+          <div class="station-num-badge" aria-hidden="true">🗺️</div>
+          <h2 class="station-title">課前導覽：《認識常見九大句型》總覽口訣速查表</h2>
+        </div>
+        <span class="station-tag">一張圖掌握九大複句</span>
+      </header>
+      <div class="overview-split">
+        <button
+          type="button"
+          class="poster-preview-btn btn-open-poster"
+          data-img="images/overview.webp"
+          data-title="認識常見九大句型｜總覽大海報"
+          data-note="點擊右上角關閉或按 Esc 返回總選單"
+        >
+          <img src="images/overview.webp" alt="認識常見九大句型總覽海報" />
+          <span class="shape-badge" style="background:#fff2b2;align-self:center;">🔍 點擊放大總覽大海報</span>
+        </button>
+        <div class="overview-table-grid" id="overviewQuickGrid"></div>
+      </div>
+    </section>
+
+    <section class="units-grid" id="unitsGrid" aria-label="九大句型單元選單"></section>
+
+    <footer class="scrap-card scrap-card--dark portal-footer">
+      <div class="footer-privacy">🔒 課堂提醒：公開分享造句作品至線上看板時，請使用「班級座號或暱稱」，保護個人隱私喔！</div>
+      <div class="roadmap-row">
+        <a class="roadmap-btn theme-pink" href="quiz_v1.html">🎮 進入九大句型互動挑戰測驗</a>
+        <a class="roadmap-btn theme-blue" href="https://padlet.com/nehsptsp/padlet-7hngv2031n29jwgj" target="_blank" rel="noopener noreferrer">📌 開啟九大句型 Padlet 看板 ↗</a>
+      </div>
+      <p class="footer-credit">
+        九大句型手帳風互動簡報網站｜教材來源：九大句型 Padlet 看板（積木概念圖來源：台北市志清國小李衿綺老師分享）｜台灣國語雙聲配音：Edge-TTS
+      </p>
+    </footer>
+  </main>
+
+  <dialog class="lightbox-dialog" id="lightboxDialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <h1 class="lightbox-title" id="lightboxTitle">圖解預覽</h1>
+        <form method="dialog">
+          <button type="submit" class="btn-tactile" autofocus>✕ 關閉</button>
+        </form>
+      </div>
+      <div class="lightbox-stage" id="lightboxStage"></div>
+      <p class="lightbox-note" id="lightboxNote"></p>
+    </div>
+  </dialog>
+
+  <script src="assets/js/units-data.js"></script>
+  <script>
+    const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const units = window.NINE_PATTERNS_UNITS || [];
+
+    document.getElementById("quickPills").innerHTML = units.map((u) => `
+      <a class="btn-pill" style="background:${esc(u.badgeBg)}" href="${esc(u.href)}">${esc(u.icon)} ${esc(u.shortTitle)}</a>
+    `).join("") + `<a class="btn-pill" style="background:#fff2b2" href="quiz_v1.html">🎮 綜合大挑戰</a>`;
+
+    document.getElementById("overviewQuickGrid").innerHTML = units.map((u) => `
+      <a class="overview-mini-row" href="${esc(u.href)}">
+        <span class="overview-mini-title">${esc(u.icon)} ${esc(u.shortTitle)}</span>
+        <p class="overview-mini-rhyme">${esc(u.rhyme)}</p>
+      </a>
+    `).join("");
+
+    document.getElementById("unitsGrid").innerHTML = units.map((u) => `
+      <article class="unit-card ${esc(u.theme)}">
+        <div class="washi-tape ${esc(u.tape)}" aria-hidden="true"></div>
+        <div class="unit-head">
+          <span class="unit-num-pill">${esc(u.icon)} 單元 ${u.num}｜共 ${u.patterns.length} 組句型</span>
+          <span class="padlet-color-tag">${esc(u.padletTag)}</span>
+        </div>
+        <h2 class="unit-title">${esc(u.shortTitle)}</h2>
+        <p class="unit-desc">${esc(u.definition)}</p>
+        <div class="unit-rhyme-box">🎵 <strong>口訣：</strong>${esc(u.rhyme)}</div>
+        <div class="pattern-tags-wrap">
+          ${u.patterns.map((p) => `<span class="pattern-tag-chip">${esc(p.pattern)}</span>`).join("")}
+        </div>
+        <div class="unit-cta">
+          <a class="btn-enter-unit" href="${esc(u.href)}">進入單元 ${u.num} 開始上課 →</a>
+          <button
+            type="button"
+            class="btn-tactile btn-tactile--white btn-open-poster"
+            data-img="${esc(u.conceptImage)}"
+            data-title="${esc(u.shortTitle)}｜積木概念圖解"
+            data-note="照片來源：台北市志清國小李衿綺老師分享"
+          >🧱 積木圖</button>
+        </div>
+      </article>
+    `).join("");
+
+    const btnBig = document.getElementById("btnBigScreen");
+    btnBig.addEventListener("click", () => {
+      const next = !document.body.classList.contains("is-bigscreen");
+      document.body.classList.toggle("is-bigscreen", next);
+      btnBig.setAttribute("aria-pressed", String(next));
+      btnBig.textContent = next ? "📺 大屏放大：開" : "📺 大屏放大";
+    });
+
+    const dlg = document.getElementById("lightboxDialog");
+    if (dlg && !("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+      let pressedOut = false;
+      dlg.addEventListener("pointerdown", (e) => { pressedOut = outside(e, dlg); });
+      dlg.addEventListener("pointerup", (e) => { if (pressedOut && outside(e, dlg)) dlg.close(); });
+    }
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-open-poster");
+      if (!btn || !dlg) return;
+      document.getElementById("lightboxTitle").textContent = btn.dataset.title || "圖解預覽";
+      document.getElementById("lightboxNote").textContent = btn.dataset.note || "";
+      document.getElementById("lightboxStage").innerHTML = `<img src="${esc(btn.dataset.img)}" alt="${esc(btn.dataset.title || "")}" />`;
+      dlg.showModal();
+    });
+  </script>
+</body>
+</html>

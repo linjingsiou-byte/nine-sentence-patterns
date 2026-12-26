@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單元 6：選擇複句｜九大句型手帳風互動簡報</title>
+  <link rel="stylesheet" href="assets/css/deck.css" />
+</head>
+<body>
+  <a class="skip-link" href="#heroTitle">跳到主要簡報內容</a>
+
+  <header class="top-nav" id="topNav">
+    <div class="top-nav-inner">
+      <div class="nav-brand-group">
+        <a class="nav-home-link" href="index.html">🏠 總選單</a>
+        <a class="nav-brand" href="#hero" id="navBrand">🔀 六、選擇複句</a>
+      </div>
+      <nav class="nav-pills" id="navPills" aria-label="分站導覽"></nav>
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost-nav" id="btnBigScreen" aria-pressed="false">📺 大屏放大</button>
+        <button type="button" class="btn-ghost-nav" id="btnPrint">🖨️ 列印講義</button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="deck-main" id="deckMain"></main>
+
+  <button type="button" class="timer-fab" id="timerFab" aria-label="開啟課堂倒數計時器" aria-expanded="false" aria-controls="timerPanel">⏱️</button>
+  <aside class="timer-panel" id="timerPanel" aria-label="課堂倒數計時器" hidden>
+    <div class="timer-panel-head">
+      <strong>⏱️ 造句挑戰倒數計時</strong>
+      <button type="button" class="btn-tactile" id="timerCloseBtn">關閉</button>
+    </div>
+    <div class="timer-display" id="timerDisplay" aria-live="off">03:00</div>
+    <div class="timer-presets">
+      <button type="button" class="btn-tactile" data-seconds="60">1 分</button>
+      <button type="button" class="btn-tactile" data-seconds="180">3 分</button>
+      <button type="button" class="btn-tactile" data-seconds="300">5 分</button>
+      <button type="button" class="btn-tactile" data-seconds="600">10 分</button>
+    </div>
+    <div class="timer-controls">
+      <button type="button" class="btn-tactile" id="timerStartBtn">▶ 開始</button>
+      <button type="button" class="btn-tactile" id="timerResetBtn">↺ 重設</button>
+    </div>
+  </aside>
+
+  <canvas class="annotate-canvas" id="annotateCanvas" aria-hidden="true"></canvas>
+  <canvas class="laser-canvas" id="laserCanvas" aria-hidden="true"></canvas>
+  <div class="spotlight-overlay" id="spotlightOverlay" hidden aria-hidden="true"></div>
+
+  <button type="button" class="presenter-fab" id="presenterFab" aria-label="開啟上課畫筆與簡報筆工具" aria-expanded="false" aria-controls="presenterPanel">🧰 <span id="presenterFabLabel">上課工具</span></button>
+  <aside class="presenter-panel" id="presenterPanel" aria-label="上課教學工具列" hidden>
+    <div class="presenter-head">
+      <strong style="font-size:1.05rem;">🧰 課堂投影教學小工具</strong>
+      <button type="button" class="ptool-btn" id="presenterCloseBtn" style="min-block-size:36px;padding:4px 12px;">收合</button>
+    </div>
+    <div class="presenter-row" role="group" aria-label="模式切換">
+      <button type="button" class="ptool-btn" data-ptool="cursor" aria-pressed="true">👆 正常點擊</button>
+      <button type="button" class="ptool-btn" data-ptool="laser" aria-pressed="false">🔴 簡報雷射筆</button>
+      <button type="button" class="ptool-btn" data-ptool="eraser" aria-pressed="false">🧽 橡皮擦</button>
+      <button type="button" class="ptool-btn" id="btnSpotlight" aria-pressed="false">🔦 聚光燈</button>
+    </div>
+    <div class="presenter-row" role="group" aria-label="畫筆與螢光筆顏色">
+      <button type="button" class="ptool-btn" data-ptool="pen-red" aria-pressed="false"><span class="color-swatch" style="background:#e62e5c"></span> 紅筆</button>
+      <button type="button" class="ptool-btn" data-ptool="pen-blue" aria-pressed="false"><span class="color-swatch" style="background:#1470cc"></span> 藍筆</button>
+      <button type="button" class="ptool-btn" data-ptool="pen-green" aria-pressed="false"><span class="color-swatch" style="background:#108f5a"></span> 綠筆</button>
+      <button type="button" class="ptool-btn" data-ptool="highlighter" aria-pressed="false"><span class="color-swatch" style="background:#ffe033"></span> 黃螢光筆</button>
+    </div>
+    <div class="presenter-row">
+      <button type="button" class="ptool-btn" id="btnUndoStroke">↩️ 復原一筆</button>
+      <button type="button" class="ptool-btn" id="btnClearCanvas">🗑️ 清空註記</button>
+    </div>
+    <p class="presenter-hint">💡 快捷鍵：P 紅筆｜L 雷射筆｜E 橡皮擦｜Esc 回正常點擊</p>
+  </aside>
+
+  <div class="visually-hidden" id="liveAnnouncer" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="lightbox-dialog" id="lightboxDialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <h1 class="lightbox-title" id="lightboxTitle">圖解預覽</h1>
+        <form method="dialog">
+          <button type="submit" class="btn-tactile" autofocus>✕ 關閉</button>
+        </form>
+      </div>
+      <div class="lightbox-stage" id="lightboxStage"></div>
+      <p class="lightbox-note" id="lightboxNote"></p>
+    </div>
+  </dialog>
+
+  <script src="assets/js/units-data.js"></script>
+  <script src="assets/js/deck-engine.js"></script>
+  <script>
+    const unit = window.NINE_PATTERNS_UNITS.find((u) => u.code === "u6");
+    if (unit) window.NinePatternsEngine.boot(unit);
+  </script>
+</body>
+</html>

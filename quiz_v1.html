@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>九大句型綜合互動挑戰測驗｜手帳風格簡報</title>
+  <link rel="stylesheet" href="assets/css/deck.css" />
+  <style>
+    .score-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #ffffff;
+      border: var(--border-w) solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-sentence-box {
+      background: #fffdf7;
+      border: 2.5px dashed var(--border-color);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: calc(1.3rem * var(--scale-ui));
+      font-weight: 900;
+      color: var(--ink-dark);
+      line-height: 1.75;
+    }
+    .quiz-feedback {
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border-color);
+      font-weight: 800;
+      font-size: var(--fs-body);
+    }
+    .quiz-feedback.is-ok { background: var(--mint-bg); }
+    .quiz-feedback.is-err { background: var(--pink-bg); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#heroTitle">跳到測驗內容</a>
+
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-brand-group">
+        <a class="nav-home-link" href="index.html">🏠 總選單</a>
+        <span class="nav-brand">🎮 九大句型綜合大挑戰</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost-nav" id="btnBigScreen" aria-pressed="false">📺 大屏放大</button>
+        <button type="button" class="btn-ghost-nav" id="btnResetQuiz">🔄 重新出題</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="deck-main">
+    <section class="scrap-card scrap-card--dark hero-card">
+      <div class="washi-tape washi-tape--yellow" aria-hidden="true"></div>
+      <div class="hero-badge" style="background:#ffd9e4">課堂搶答 × 隨堂小測驗 × 九大複句混合挑戰</div>
+      <h1 class="sticker-title" id="heroTitle" tabindex="-1">
+        <span class="sticker-word" style="background:#fff2b2">九大句型</span>
+        <span class="sticker-word" style="background:#cdeeff">綜合大挑戰</span>
+      </h1>
+      <p class="hero-sub">共有 18 道來自九大句型海報的情境題目！選出正確的「複句類型」或「最適合的關聯詞」，看看你能拿幾分吧！</p>
+    </section>
+
+    <section class="scrap-card theme-yellow">
+      <div class="washi-tape washi-tape--blue" aria-hidden="true"></div>
+      <div class="score-hud">
+        <span style="font-weight:900;font-size:var(--fs-h3);" id="progressText">第 1 / 18 題</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <span class="shape-badge" style="background:#ccf7e2;" id="scoreBadge">目前得分：0 分</span>
+          <span class="shape-badge" style="background:#cdeeff;" id="streakBadge">連勝：0 題</span>
+        </div>
+      </div>
+
+      <div class="quiz-card" style="margin-top:20px;" id="quizStage"></div>
+    </section>
+
+    <footer class="scrap-card scrap-card--dark deck-footer">
+      <div class="roadmap-row">
+        <a class="roadmap-btn theme-yellow" href="index.html">🏠 回九大句型總選單</a>
+        <a class="roadmap-btn theme-blue" href="unit1_v1.html">⚖️ 單元 1：並列複句</a>
+        <a class="roadmap-btn theme-pink" href="unit7_v1.html">↪️ 單元 7：轉折複句</a>
+        <a class="roadmap-btn theme-orange" href="unit9_v1.html">💭 單元 9：假設複句</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      { q: "「小明一方面努力讀書，另一方面也常常運動。」這句話屬於哪一種複句？", opts: ["一、並列複句", "二、遞進複句", "七、轉折複句", "五、因果複句"], ans: 0, exp: "「一方面……另一方面……」描述兩件平行並重的事，沒有主次之分，屬於「並列複句」。" },
+      { q: "「妹妹不但會畫畫，還會拉小提琴，真是多才多藝。」這句話屬於哪一種複句？", opts: ["四、承接複句", "二、遞進複句", "六、選擇複句", "八、目的複句"], ans: 1, exp: "「不但……還……」後分句意思比前分句更進一層，屬於「遞進複句」。" },
+      { q: "「＿＿＿是綠燈，＿＿＿你不能隨便過馬路。」空格中最適合填入哪一組關聯詞？", opts: ["雖然……但是……", "除非……否則……", "一邊……一邊……", "因為……所以……"], ans: 1, exp: "「除非……否則……」屬於條件複句，強調必須滿足唯一安全條件，否則不能進行。" },
+      { q: "「一聽到下課鐘聲，大家就衝出教室。」這句話屬於哪一種複句？", opts: ["九、假設複句", "三、條件複句", "四、承接複句", "五、因果複句"], ans: 2, exp: "「一……就……」表示動作按時間先後緊接著發生，屬於「承接複句」。" },
+      { q: "「因為颱風來了，風雨很大，＿＿＿今天學校停課一天。」最適合填入哪個詞？", opts: ["然而", "免得", "因此", "否則"], ans: 2, exp: "前面說明颱風的原因，後面導出停課的結果，因此用因果複句的「因此」。" },
+      { q: "「與其浪費時間看電視，不如看一本有趣的好書。」這句話屬於哪一種複句？", opts: ["六、選擇複句", "一、並列複句", "七、轉折複句", "二、遞進複句"], ans: 0, exp: "「與其……不如……」比較兩個選項並挑選比較好的那一個，屬於「選擇複句」。" },
+      { q: "「早上出門時太陽很大，下午＿＿＿突然下起了大雷雨。」空格最適合填入？", opts: ["於是", "以便", "卻", "而且"], ans: 2, exp: "前後天氣發生相反、意料之外的反轉，屬於轉折複句，最適合填「卻」。" },
+      { q: "「我出門前帶好雨傘，＿＿＿下雨時淋成落湯雞。」空格最適合填入？", opts: ["因此", "免得（或省得）", "而且", "否則"], ans: 1, exp: "提前做好準備是為了避免不好的麻煩，屬於目的複句的「免得」或「省得」。" },
+      { q: "「要不是我平常有認真複習，這次考試就考不好了！」這句話屬於哪一種複句？", opts: ["五、因果複句", "七、轉折複句", "九、假設複句", "四、承接複句"], ans: 2, exp: "「要不是……就……」提出反面假設（如果沒發生前面的事，結果會怎樣），屬於「假設複句」。" },
+      { q: "「春天的天氣真多變，＿＿＿出大太陽，＿＿＿下大雨。」最適合填入？", opts: ["一下子……一下子……", "不但……而且……", "雖然……但是……", "寧願……也不……"], ans: 0, exp: "兩種天氣狀況快速交替出現，是並列複句的「一下子……一下子……」。" },
+      { q: "「公園裡＿＿＿可以溜滑梯，＿＿＿可以盪鞦韆和玩沙子。」最適合填入？", opts: ["只要……就……", "除了……還……", "既然……就……", "與其……不如……"], ans: 1, exp: "在原有設施上再增加更多好玩的項目，屬於遞進複句的「除了……還……」。" },
+      { q: "「＿＿＿天氣這麼熱，大家＿＿＿要記得多喝水喔！」（退一步的假設）最適合填入？", opts: ["即使……也……", "因為……所以……", "先……再……", "或者……或者……"], ans: 0, exp: "「即使……也……」代表退一步假設不利條件，結果仍然不變，屬於假設複句。" },
+      { q: "「每天早上起床，我＿＿＿刷牙洗臉，＿＿＿換衣服吃早餐。」最適合填入？", opts: ["又……又……", "先……再……", "雖然……但是……", "不是……就是……"], ans: 1, exp: "「先……再……」清楚表現兩個動作的先後順序，屬於「承接複句」。" },
+      { q: "「＿＿＿今天天氣這麼好，我們＿＿＿去公園野餐吧！」（根據已發生事實做決定）", opts: ["既然……就……", "儘管……還是……", "除非……否則……", "一邊……一邊……"], ans: 0, exp: "「既然……就……」以已經存在的事實為依據推出行動，屬於「因果複句」。" },
+      { q: "「這個蛋糕看起來很好吃，＿＿＿吃起來有點太乾了。」（指出小小缺點）", opts: ["因此", "只是", "以便", "於是"], ans: 1, exp: "「只是」用來委婉提出整體之中一個美中不足的小缺點，屬於「轉折複句」。" },
+      { q: "「我在箱子上貼上標籤，＿＿＿清楚知道裡面裝什麼。」最適合填入？", opts: ["以便", "然而", "反而", "或者"], ans: 0, exp: "「以便」表示採取前面的做法是為了讓後面的事更方便順利，屬於「目的複句」。" },
+      { q: "「雖然很想買玩具，我＿＿＿誠實把錢還給老師，＿＿＿不要佔為己有。」", opts: ["寧願……也……", "不管……都……", "不但……而且……", "先是……後來……"], ans: 0, exp: "「寧願……也不……」表現比較後堅定選擇正確做法的決心，屬於「選擇複句」。" },
+      { q: "「＿＿＿你把房間整理好，媽媽＿＿＿會給你一個大擁抱！」最適合填入？", opts: ["萬一……就……", "只要……就……", "雖然……但是……", "既……又……"], ans: 1, exp: "提出充分條件，達成條件就會發生好結果，屬於「條件／假設複句」中的「只要……就……」。" }
+    ];
+
+    let idx = 0;
+    let score = 0;
+    let streak = 0;
+    let answered = false;
+
+    const btnBig = document.getElementById("btnBigScreen");
+    btnBig.addEventListener("click", () => {
+      const next = !document.body.classList.contains("is-bigscreen");
+      document.body.classList.toggle("is-bigscreen", next);
+      btnBig.setAttribute("aria-pressed", String(next));
+      btnBig.textContent = next ? "📺 大屏放大：開" : "📺 大屏放大";
+    });
+
+    function playTone(ok) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = ok ? [523.25, 659.25, 783.99] : [330, 261.63];
+        notes.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = f;
+          gain.gain.setValueAtTime(0.11, ctx.currentTime + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.11 + 0.25);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.11);
+          osc.stop(ctx.currentTime + i * 0.11 + 0.26);
+        });
+      } catch (_) {}
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const stage = document.getElementById("quizStage");
+      document.getElementById("scoreBadge").textContent = `目前得分：${score} 分`;
+      document.getElementById("streakBadge").textContent = `連勝：${streak} 題`;
+
+      if (idx >= QUESTIONS.length) {
+        document.getElementById("progressText").textContent = "測驗完成！🎉";
+        const maxScore = QUESTIONS.length * 10;
+        const rate = Math.round((score / maxScore) * 100);
+        stage.innerHTML = `
+          <div style="text-align:center;padding:16px;">
+            <h2 style="margin:0 0 12px;font-size:var(--fs-h2);">🏆 太棒了！九大句型挑戰完成！</h2>
+            <p style="font-size:1.35rem;font-weight:900;">總分：${score} / ${maxScore} 分（正確率 ${rate}%）</p>
+            <p style="font-weight:700;">${rate >= 80 ? "你已經是超厲害的九大句型語法大師囉！" : "很棒的練習！可以回總選單再複習一下不熟的句型喔！"}</p>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
+              <button type="button" class="btn-tactile" id="btnReplay">🔄 再挑戰一次</button>
+              <a class="btn-tactile btn-tactile--blue" href="index.html">🏠 回總選單</a>
+            </div>
+          </div>
+        `;
+        document.getElementById("btnReplay").addEventListener("click", resetQuiz);
+        return;
+      }
+
+      const item = QUESTIONS[idx];
+      document.getElementById("progressText").textContent = `第 ${idx + 1} / ${QUESTIONS.length} 題`;
+      stage.innerHTML = `
+        <div class="quiz-sentence-box">${item.q}</div>
+        <div class="quiz-options">
+          ${item.opts.map((o, oIdx) => `
+            <button type="button" class="quiz-opt-btn" data-opt="${oIdx}">${String.fromCharCode(65 + oIdx)}. ${o}</button>
+          `).join("")}
+        </div>
+        <div id="quizFeedbackArea"></div>
+      `;
+
+      stage.querySelectorAll(".quiz-opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
+          const chosen = Number(btn.dataset.opt);
+          const isOk = chosen === item.ans;
+          playTone(isOk);
+          if (isOk) { score += 10; streak += 1; } else { streak = 0; }
+          document.getElementById("scoreBadge").textContent = `目前得分：${score} 分`;
+          document.getElementById("streakBadge").textContent = `連勝：${streak} 題`;
+
+          stage.querySelectorAll(".quiz-opt-btn").forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === item.ans) b.classList.add("is-correct");
+            else if (bIdx === chosen && !isOk) b.classList.add("is-wrong");
+          });
+
+          document.getElementById("quizFeedbackArea").innerHTML = `
+            <div class="quiz-feedback ${isOk ? "is-ok" : "is-err"}">
+              <div>${isOk ? "✅ 答對了！＋10 分" : `❌ 差一點點！正確答案是「${item.opts[item.ans]}」`}</div>
+              <div style="margin-top:6px;">💡 解析：${item.exp}</div>
+            </div>
+            <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+              <button type="button" class="btn-tactile" id="btnNextQ">${idx + 1 < QUESTIONS.length ? "下一題 →" : "看最終成績 🏆"}</button>
+            </div>
+          `;
+          document.getElementById("btnNextQ").addEventListener("click", () => { idx += 1; renderQuestion(); });
+        });
+      });
+    }
+
+    function resetQuiz() {
+      idx = 0; score = 0; streak = 0;
+      renderQuestion();
+    }
+
+    document.getElementById("btnResetQuiz").addEventListener("click", resetQuiz);
+    renderQuestion();
+  </script>
+</body>
+</html>
